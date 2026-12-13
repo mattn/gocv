@@ -1381,7 +1381,11 @@ OpenCVResult Mat_TransposeND(Mat src, struct IntVector order, Mat dst) {
             _order.push_back(*v);
         }
 
+#if CV_VERSION_MAJOR == 5 && CV_VERSION_MINOR == 0
+        cv::transposeND(*src, _order, *dst);
+#else
         cv::transpose(*src, _order, *dst);
+#endif
         return successResult();
     } catch(const cv::Exception& e) {
         return errorResult(e.code, e.what());
